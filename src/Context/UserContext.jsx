@@ -1,31 +1,30 @@
-import React, { createContext, useState} from 'react'
+import React, { createContext, useReducer } from "react";
+import UserReducer from "./UserReducer";
 
 export const UserContext = createContext();
 
-const UserProvider = ({children}) => {
+const initialState = [
+  { id: 1, name: "Rakib", email: "rakib@gmail.com" },
+  { id: 2, name: "Rajib", email: "rajib@gmail.com" },
+  { id: 3, name: "Hasan", email: "hasan@gmail.com" },
+];
 
-    const [users, setUsers] = useState([
-        {id:1, name: "Rakib", email: "rakib@gmail.com" },
-        {id:2, name: "Rajib", email: "rajib@gmail.com" },
-        {id:3, name: "Hasan", email: "hasan@gmail.com" },
-    ]);
+const UserProvider = ({ children }) => {
+  const [users, dispatch] = useReducer(UserReducer, initialState);
 
-    const addUser = (user) => {
-        user.id = users.length + 1;
-        setUsers([...users, user])
-    }
+  const addUser = (user) => {
+    dispatch({ type: "ADD_USER", payload: user });
+  };
 
-
-    const deleteUser = (id) => {
-        setUsers(users.filter(user => user.id !== id))
-    }
-
+  const deleteUser = (id) => {
+    dispatch({ type: "DELETE_USER", payload: id });
+  };
 
   return (
-    <UserContext.Provider value={{users, addUser, deleteUser}}>
+    <UserContext.Provider value={{ users, addUser, deleteUser }}>
       {children}
     </UserContext.Provider>
-  )
-}
+  );
+};
 
-export default UserProvider
+export default UserProvider;
